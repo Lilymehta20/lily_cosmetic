@@ -1,15 +1,20 @@
 /**
- * Luméa Beauty — Main JavaScript
+ * Lily Cosmetic — Main JavaScript
  * Product catalog, cart, search, forms, animations
  */
 
-// ---- Product Data ----
+// ---- Price formatter (INR) ----
+function formatPrice(amount) {
+  return '₹' + Number(amount).toLocaleString('en-IN');
+}
+
+// ---- Product Data (prices in ₹) ----
 const PRODUCTS = [
   {
     id: 1,
     name: 'Rose Elixir Serum',
     category: 'skincare',
-    price: 68,
+    price: 4999,
     image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80',
     badge: 'Bestseller',
     description: 'Hydrating vitamin C serum with rosehip oil'
@@ -18,7 +23,7 @@ const PRODUCTS = [
     id: 2,
     name: 'Velvet Matte Lipstick',
     category: 'makeup',
-    price: 32,
+    price: 1999,
     image: 'https://images.unsplash.com/photo-1586495777744-4413f210d989?w=400&q=80',
     badge: 'New',
     description: 'Long-wear matte finish in 12 shades'
@@ -27,7 +32,7 @@ const PRODUCTS = [
     id: 3,
     name: 'Luminous Foundation',
     category: 'makeup',
-    price: 48,
+    price: 2999,
     image: 'https://images.unsplash.com/photo-1631214524020-7e615f27a3e6?w=400&q=80',
     badge: null,
     description: 'Buildable medium coverage, SPF 20'
@@ -36,7 +41,7 @@ const PRODUCTS = [
     id: 4,
     name: 'Midnight Bloom Parfum',
     category: 'fragrance',
-    price: 95,
+    price: 7499,
     image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&q=80',
     badge: 'Limited',
     description: 'Notes of jasmine, amber, and sandalwood'
@@ -45,7 +50,7 @@ const PRODUCTS = [
     id: 5,
     name: 'Gentle Cream Cleanser',
     category: 'skincare',
-    price: 38,
+    price: 2499,
     image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=80',
     badge: null,
     description: 'pH-balanced daily cleanser for all skin types'
@@ -54,7 +59,7 @@ const PRODUCTS = [
     id: 6,
     name: 'Glow Highlighter Palette',
     category: 'makeup',
-    price: 54,
+    price: 3499,
     image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400&q=80',
     badge: 'Bestseller',
     description: 'Four shimmering shades for cheekbones & eyes'
@@ -63,7 +68,7 @@ const PRODUCTS = [
     id: 7,
     name: 'Overnight Recovery Mask',
     category: 'skincare',
-    price: 58,
+    price: 3999,
     image: 'https://images.unsplash.com/photo-1570194065650-d99fb4d8c510?w=400&q=80',
     badge: null,
     description: 'Peptide-rich mask for renewed morning skin'
@@ -72,7 +77,7 @@ const PRODUCTS = [
     id: 8,
     name: 'Citrus Dawn Eau de Toilette',
     category: 'fragrance',
-    price: 72,
+    price: 4999,
     image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&q=80',
     badge: 'New',
     description: 'Fresh bergamot and neroli daytime scent'
@@ -80,8 +85,8 @@ const PRODUCTS = [
 ];
 
 // ---- State ----
-let cart = JSON.parse(localStorage.getItem('lumea_cart') || '[]');
-let wishlist = JSON.parse(localStorage.getItem('lumea_wishlist') || '[]');
+let cart = JSON.parse(localStorage.getItem('lily_cart') || localStorage.getItem('lumea_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('lily_wishlist') || localStorage.getItem('lumea_wishlist') || '[]');
 let activeFilter = 'all';
 
 // ---- DOM Ready ----
@@ -169,7 +174,7 @@ function renderProducts(products) {
           <span class="product-category">${p.category}</span>
           <h3 class="product-title">${p.name}</h3>
           <p class="text-muted small mb-0 flex-grow-0">${p.description}</p>
-          <p class="product-price">$${p.price.toFixed(2)}</p>
+          <p class="product-price">${formatPrice(p.price)}</p>
           <button class="btn btn-rose rounded-pill btn-add" data-id="${p.id}">Add to Bag</button>
         </div>
       </article>
@@ -270,7 +275,7 @@ function updateQty(productId, delta) {
 }
 
 function saveCart() {
-  localStorage.setItem('lumea_cart', JSON.stringify(cart));
+  localStorage.setItem('lily_cart', JSON.stringify(cart));
 }
 
 function updateCartUI() {
@@ -283,7 +288,7 @@ function updateCartUI() {
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   countEl.textContent = totalQty;
-  totalEl.textContent = `$${subtotal.toFixed(2)}`;
+  totalEl.textContent = formatPrice(subtotal);
 
   if (cart.length === 0) {
     emptyEl.style.display = 'block';
@@ -299,7 +304,7 @@ function updateCartUI() {
       <img src="${item.image}" alt="${item.name}" />
       <div class="flex-grow-1">
         <strong class="d-block">${item.name}</strong>
-        <span class="text-rose-600">$${item.price.toFixed(2)}</span>
+        <span class="text-rose-600">${formatPrice(item.price)}</span>
         <div class="cart-item-qty">
           <button class="qty-minus" data-id="${item.id}" aria-label="Decrease">−</button>
           <span>${item.qty}</span>
@@ -337,7 +342,7 @@ function toggleWishlist(productId, btn) {
     btn.querySelector('i').className = 'bi bi-heart-fill';
     showToast('Added to wishlist!');
   }
-  localStorage.setItem('lumea_wishlist', JSON.stringify(wishlist));
+  localStorage.setItem('lily_wishlist', JSON.stringify(wishlist));
 }
 
 // ---- Search ----
@@ -385,7 +390,7 @@ function initSearch() {
           <img src="${p.image}" alt="${p.name}" />
           <div>
             <strong>${p.name}</strong>
-            <span class="d-block text-muted small">${p.category} — $${p.price}</span>
+            <span class="d-block text-muted small">${p.category} — ${formatPrice(p.price)}</span>
           </div>
         </div>
       `
