@@ -4,7 +4,7 @@ A premium cosmetics e-commerce showcase built with **HTML**, **CSS**, **Bootstra
 
 ## Live Demo
 
-After deployment, your live URL will appear in the terminal output or in `DEPLOYMENT.md`.
+**https://lumea-beauty.vercel.app** — if the link fails, run `npm start` and open http://localhost:3000
 
 ## Tech Stack
 
