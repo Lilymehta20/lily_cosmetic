@@ -1,0 +1,12 @@
+{
+  "name": "lumea-beauty",
+  "version": "1.0.0",
+  "description": "Luméa Beauty — Premium cosmetics website",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "deploy:netlify": "npx netlify-cli deploy --prod --dir .",
+    "deploy:vercel": "npx vercel --prod --yes"
+  },
+  "keywords": ["cosmetics", "beauty", "bootstrap", "tailwind"],
+  "license": "MIT"
+}

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Luméa Beauty — Premium skincare, makeup, and fragrance crafted for radiant confidence." />
+  <title>Luméa Beauty | Premium Cosmetics</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rose: { 50: '#fff5f7', 100: '#ffe4ec', 200: '#fecdd9', 300: '#fda4b8', 400: '#fb7185', 500: '#e85d75', 600: '#c93d5a', 700: '#a82d48', 800: '#8b2540', 900: '#6b1d32' },
+            cream: { 50: '#fdfbf7', 100: '#f9f5ee', 200: '#f0e8dc' },
+            gold: { 400: '#d4a574', 500: '#c4956a', 600: '#a67c52' }
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            sans: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="font-sans text-rose-900 bg-cream-50 antialiased">
+
+  <!-- Preloader -->
+  <div id="preloader" class="fixed inset-0 z-[9999] flex items-center justify-center bg-cream-50 transition-opacity duration-500">
+    <div class="text-center">
+      <div class="preloader-ring w-14 h-14 border-2 border-rose-200 border-t-rose-500 rounded-full animate-spin mx-auto mb-4"></div>
+      <p class="font-display text-2xl text-rose-600 tracking-widest">LUMÉA</p>
+    </div>
+  </div>
+
+  <!-- Navbar (Bootstrap + Tailwind) -->
+  <nav class="navbar navbar-expand-lg fixed-top py-3 transition-all duration-300" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand font-display text-3xl text-rose-700 tracking-wide" href="#home">Luméa</a>
+      <button class="navbar-toggler border-rose-300" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link nav-custom" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-custom" href="#products">Shop</a></li>
+          <li class="nav-item"><a class="nav-link nav-custom" href="#collections">Collections</a></li>
+          <li class="nav-item"><a class="nav-link nav-custom" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link nav-custom" href="#testimonials">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link nav-custom" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <button class="btn-icon" id="searchBtn" aria-label="Search"><i class="bi bi-search"></i></button>
+          <button class="btn-icon position-relative" id="cartBtn" aria-label="Cart">
+            <i class="bi bi-bag"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+          <a href="#products" class="btn btn-rose rounded-pill px-4 py-2 text-sm">Shop Now</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div id="searchOverlay" class="search-overlay hidden">
+    <div class="container py-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="font-display text-3xl text-rose-800">Search</h2>
+        <button class="btn-icon" id="closeSearch" aria-label="Close search"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <input type="search" id="searchInput" class="form-control form-control-lg search-input" placeholder="Search products, collections..." autocomplete="off" />
+      <div id="searchResults" class="mt-4"></div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section id="home" class="hero-section min-vh-100 d-flex align-items-center position-relative overflow-hidden">
+    <div class="hero-bg"></div>
+    <div class="hero-shapes"></div>
+    <div class="container position-relative z-10 pt-5 mt-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="inline-block px-4 py-1 rounded-full bg-rose-100 text-rose-600 text-sm font-medium mb-4 animate-fade-up">New Spring Collection 2026</span>
+          <h1 class="font-display text-5xl md:text-6xl lg:text-7xl text-rose-900 leading-tight mb-4 animate-fade-up delay-1">
+            Radiance <em class="text-rose-500 not-italic">Redefined</em>
+          </h1>
+          <p class="text-lg text-rose-700/80 mb-5 max-w-md animate-fade-up delay-2">
+            Discover clean, cruelty-free cosmetics crafted with botanical extracts and dermatologist-tested formulas for every skin story.
+          </p>
+          <div class="d-flex flex-wrap gap-3 animate-fade-up delay-3">
+            <a href="#products" class="btn btn-rose btn-lg rounded-pill px-5">Explore Collection</a>
+            <a href="#about" class="btn btn-outline-rose btn-lg rounded-pill px-5">Our Story</a>
+          </div>
+          <div class="d-flex gap-5 mt-5 pt-4 border-top border-rose-200 animate-fade-up delay-4">
+            <div><strong class="d-block font-display text-3xl text-rose-600">50K+</strong><span class="text-sm text-rose-600/70">Happy Clients</span></div>
+            <div><strong class="d-block font-display text-3xl text-rose-600">120+</strong><span class="text-sm text-rose-600/70">Products</span></div>
+            <div><strong class="d-block font-display text-3xl text-rose-600">4.9</strong><span class="text-sm text-rose-600/70">Avg Rating</span></div>
+          </div>
+        </div>
+        <div class="col-lg-6 position-relative">
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80" alt="Premium cosmetic products" class="hero-img rounded-4 shadow-2xl" loading="eager" />
+            <div class="floating-card floating-card-1 shadow-lg rounded-3 p-3 bg-white">
+              <i class="bi bi-flower1 text-rose-500 fs-4"></i>
+              <p class="mb-0 small fw-medium">100% Vegan</p>
+            </div>
+            <div class="floating-card floating-card-2 shadow-lg rounded-3 p-3 bg-white">
+              <i class="bi bi-shield-check text-gold-500 fs-4"></i>
+              <p class="mb-0 small fw-medium">Dermatologist Tested</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#products" class="scroll-indicator" aria-label="Scroll down"><i class="bi bi-chevron-down"></i></a>
+  </section>
+
+  <!-- Categories -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3">
+          <div class="category-pill active" data-filter="all">
+            <i class="bi bi-stars"></i>
+            <span>All</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-pill" data-filter="skincare">
+            <i class="bi bi-droplet"></i>
+            <span>Skincare</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-pill" data-filter="makeup">
+            <i class="bi bi-palette"></i>
+            <span>Makeup</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-pill" data-filter="fragrance">
+            <i class="bi bi-wind"></i>
+            <span>Fragrance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="py-5 section-padding">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Bestsellers</span>
+        <h2 class="font-display text-4xl md:text-5xl text-rose-900 mt-2">Shop Our Favorites</h2>
+        <p class="text-rose-600/70 mt-2 max-w-lg mx-auto">Curated essentials loved by beauty editors and everyday glow-getters alike.</p>
+      </div>
+      <div class="row g-4" id="productGrid">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section id="collections" class="py-5 bg-rose-50 section-padding">
+    <div class="container">
+      <div class="row g-4 align-items-center mb-5">
+        <div class="col-lg-6">
+          <span class="section-label">Collections</span>
+          <h2 class="font-display text-4xl md:text-5xl text-rose-900 mt-2">Curated For Every Moment</h2>
+        </div>
+        <div class="col-lg-6">
+          <p class="text-rose-700/80">From morning rituals to evening glamour — explore themed sets designed to simplify your routine without compromising luxury.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="collection-card group">
+            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80" alt="Morning Glow collection" loading="lazy" />
+            <div class="collection-overlay">
+              <h3 class="font-display text-2xl text-white">Morning Glow</h3>
+              <p class="text-white/80 text-sm mb-3">Start fresh with hydrating essentials</p>
+              <a href="#products" class="btn btn-light btn-sm rounded-pill">Shop Set — $89</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="collection-card group">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&q=80" alt="Evening Luxe collection" loading="lazy" />
+            <div class="collection-overlay">
+              <h3 class="font-display text-2xl text-white">Evening Luxe</h3>
+              <p class="text-white/80 text-sm mb-3">Bold pigments for night-out confidence</p>
+              <a href="#products" class="btn btn-light btn-sm rounded-pill">Shop Set — $124</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="collection-card group">
+            <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&q=80" alt="Travel Mini collection" loading="lazy" />
+            <div class="collection-overlay">
+              <h3 class="font-display text-2xl text-white">Travel Minis</h3>
+              <p class="text-white/80 text-sm mb-3">TSA-friendly favorites on the go</p>
+              <a href="#products" class="btn btn-light btn-sm rounded-pill">Shop Set — $54</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-5 section-padding">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <div class="about-image-grid">
+            <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9a4c388?w=500&q=80" alt="Natural ingredients" class="rounded-4 shadow" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80" alt="Laboratory testing" class="rounded-4 shadow about-img-small" loading="lazy" />
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <span class="section-label">Our Story</span>
+          <h2 class="font-display text-4xl md:text-5xl text-rose-900 mt-2 mb-4">Beauty With Purpose</h2>
+          <p class="text-rose-700/80 mb-4">Founded in 2018, Luméa Beauty blends Parisian elegance with clean-science innovation. Every formula is free from parabens, sulfates, and artificial fragrances — because your skin deserves transparency.</p>
+          <ul class="about-features list-unstyled">
+            <li><i class="bi bi-check-circle-fill text-rose-500"></i> Cruelty-free &amp; Leaping Bunny certified</li>
+            <li><i class="bi bi-check-circle-fill text-rose-500"></i> Sustainably sourced packaging</li>
+            <li><i class="bi bi-check-circle-fill text-rose-500"></i> Inclusive shades for all skin tones</li>
+            <li><i class="bi bi-check-circle-fill text-rose-500"></i> 30-day satisfaction guarantee</li>
+          </ul>
+          <a href="#contact" class="btn btn-rose rounded-pill px-4 mt-3">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-5 bg-white section-padding">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-label">Reviews</span>
+        <h2 class="font-display text-4xl md:text-5xl text-rose-900 mt-2">Loved By Thousands</h2>
+      </div>
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="testimonial-card mx-auto">
+              <div class="stars mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="quote">"The Rose Elixir Serum transformed my skin in two weeks. Soft, luminous, and never greasy. Luméa is my forever brand."</p>
+              <div class="d-flex align-items-center gap-3 mt-4">
+                <div class="avatar">SM</div>
+                <div><strong>Sophie Martin</strong><br /><span class="text-muted small">Paris, France</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="testimonial-card mx-auto">
+              <div class="stars mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="quote">"Finally makeup that matches my undertone perfectly. The Velvet Lip Collection is chef's kiss."</p>
+              <div class="d-flex align-items-center gap-3 mt-4">
+                <div class="avatar">AK</div>
+                <div><strong>Aisha Khan</strong><br /><span class="text-muted small">London, UK</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="testimonial-card mx-auto">
+              <div class="stars mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+              <p class="quote">"Clean ingredients, gorgeous packaging, and fast shipping. I've gifted Luméa to every friend."</p>
+              <div class="d-flex align-items-center gap-3 mt-4">
+                <div class="avatar">JL</div>
+                <div><strong>Jessica Liu</strong><br /><span class="text-muted small">New York, USA</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section py-5">
+    <div class="container">
+      <div class="newsletter-box rounded-4 p-5 text-center text-white">
+        <h2 class="font-display text-3xl md:text-4xl mb-2">Join The Glow Club</h2>
+        <p class="mb-4 opacity-90">Subscribe for 15% off your first order + exclusive early access to new drops.</p>
+        <form id="newsletterForm" class="row g-2 justify-content-center max-w-xl mx-auto">
+          <div class="col-md-7">
+            <input type="email" class="form-control form-control-lg" placeholder="your@email.com" required id="newsletterEmail" />
+          </div>
+          <div class="col-md-auto">
+            <button type="submit" class="btn btn-light btn-lg rounded-pill px-5 w-100">Subscribe</button>
+          </div>
+        </form>
+        <p id="newsletterMsg" class="mt-3 small opacity-0 transition-opacity"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-5 section-padding">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <span class="section-label">Contact</span>
+          <h2 class="font-display text-4xl text-rose-900 mt-2 mb-4">We'd Love To Hear From You</h2>
+          <ul class="contact-info list-unstyled">
+            <li><i class="bi bi-geo-alt"></i> 42 Rue de la Beauté, 75001 Paris, France</li>
+            <li><i class="bi bi-envelope"></i> <a href="mailto:hello@lumeabeauty.com">hello@lumeabeauty.com</a></li>
+            <li><i class="bi bi-telephone"></i> <a href="tel:+33123456789">+33 1 23 45 67 89</a></li>
+            <li><i class="bi bi-clock"></i> Mon–Fri, 9am–6pm CET</li>
+          </ul>
+          <div class="social-links d-flex gap-3 mt-4">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+            <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <form id="contactForm" class="contact-form p-4 p-md-5 rounded-4 bg-white shadow-sm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="contactName">Name</label>
+                <input type="text" class="form-control" id="contactName" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="contactEmail">Email</label>
+                <input type="email" class="form-control" id="contactEmail" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="contactSubject">Subject</label>
+                <select class="form-select" id="contactSubject">
+                  <option>General Inquiry</option>
+                  <option>Order Support</option>
+                  <option>Wholesale</option>
+                  <option>Press &amp; Media</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="contactMessage">Message</label>
+                <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-rose rounded-pill px-5">Send Message</button>
+              </div>
+            </div>
+            <p id="contactMsg" class="mt-3 small text-success opacity-0"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a href="#home" class="font-display text-3xl text-white d-block mb-3">Luméa</a>
+          <p class="text-white/70 small">Premium cosmetics for the modern muse. Clean beauty, timeless elegance.</p>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6 class="text-white mb-3">Shop</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#products">Skincare</a></li>
+            <li><a href="#products">Makeup</a></li>
+            <li><a href="#products">Fragrance</a></li>
+            <li><a href="#collections">Gift Sets</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6 class="text-white mb-3">Help</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#contact">FAQ</a></li>
+            <li><a href="#contact">Shipping</a></li>
+            <li><a href="#contact">Returns</a></li>
+            <li><a href="#contact">Track Order</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <h6 class="text-white mb-3">Secure Checkout</h6>
+          <p class="text-white/70 small mb-2">We accept all major payment methods.</p>
+          <div class="payment-icons d-flex gap-2 flex-wrap">
+            <span class="badge bg-white/10 text-white">Visa</span>
+            <span class="badge bg-white/10 text-white">Mastercard</span>
+            <span class="badge bg-white/10 text-white">PayPal</span>
+            <span class="badge bg-white/10 text-white">Apple Pay</span>
+          </div>
+        </div>
+      </div>
+      <hr class="border-white/20 my-4" />
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p class="text-white/60 small mb-0">&copy; 2026 Luméa Beauty. All rights reserved.</p>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-white/60 small">Privacy</a>
+          <a href="#" class="text-white/60 small">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header d-flex justify-content-between align-items-center p-4 border-bottom">
+      <h3 class="font-display text-2xl mb-0">Your Bag</h3>
+      <button class="btn-icon" id="closeCart" aria-label="Close cart"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="cart-body p-4 flex-grow-1 overflow-auto" id="cartItems">
+      <p class="text-muted text-center py-5" id="emptyCart">Your bag is empty</p>
+    </div>
+    <div class="cart-footer p-4 border-top">
+      <div class="d-flex justify-content-between mb-3">
+        <span>Subtotal</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn btn-rose w-100 rounded-pill py-3" id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+  <div id="cartOverlay" class="cart-overlay"></div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Added to bag!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
